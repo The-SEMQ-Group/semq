@@ -3,6 +3,7 @@
 
 """End-to-end report semantics and explicit input/configuration contracts."""
 
+import hashlib
 import json
 
 import numpy as np
@@ -158,3 +159,31 @@ def test_direction_profile_reports_zero_norms_explicitly():
     result = direction_quality(config(), {"corpus": x, "queries": x[1:]}, x)
     assert result["status"] == "not_comparable"
     assert result["zero_rows"] == {"corpus": 1, "queries": 0, "reconstruction": 1}
+
+
+def test_centred_only_run_records_semq_provenance(tmp_path, monkeypatch):
+    pytest.importorskip("semq")
+    from benchmarks import codecs
+    from benchmarks.run import provenance
+
+    assert {name for name, spec in codecs.REGISTRY.items() if spec.semq_native} == {
+        "semq_quant",
+        "semq_quant_centred",
+        "semq_phase",
+        "semq_orbit",
+    }
+    c = config()
+    c["methods"] = [{"id": "centred", "name": "semq_quant_centred", "bits": 2}]
+    validate(c)
+    # No other SEMQ method hides the gap: the run still needs the native library.
+    monkeypatch.delenv("SEMQ_LIBRARY_PATH", raising=False)
+    with pytest.raises(ValueError, match="SEMQ_LIBRARY_PATH"):
+        provenance(c)
+    library = tmp_path / "libsemq"
+    library.write_bytes(b"native")
+    monkeypatch.setenv("SEMQ_LIBRARY_PATH", str(library))
+    recorded = provenance(c)["semq"]
+    assert recorded["native_sha256"] == hashlib.sha256(b"native").hexdigest()
+    assert recorded["binding_source_sha256"]
+    c["methods"] = [{"id": "fp32", "name": "fp32"}]
+    assert "semq" not in provenance(c)

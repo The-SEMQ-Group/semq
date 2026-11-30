@@ -70,10 +70,7 @@ def provenance(config: dict) -> dict:
             for p in sorted((ROOT / "benchmarks").glob("*.py"))
         },
     }
-    if any(
-        m["name"] in ("semq_quant", "semq_phase", "semq_orbit")
-        for m in config["methods"]
-    ):
+    if any(codecs.REGISTRY[m["name"]].semq_native for m in config["methods"]):
         import semq
 
         module = Path(semq.__file__).resolve()

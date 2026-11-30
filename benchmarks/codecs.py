@@ -209,10 +209,13 @@ class SemqQuantCentred:
     """SEMQ QUANT after subtracting the fit-set mean and renormalising each row.
 
     Embedding models often share a large common component across rows, which
-    the fixed QUANT range then spends its bins on. The mean is a model
-    parameter stored once; with ``row_norms`` each row also keeps its centred
-    norm as float16, counted in the code bytes, so reconstruction restores the
-    row's scale and not only its direction.
+    the fixed QUANT range then spends its bins on. The mean is a float32
+    model parameter stored once (``4 * dim`` model bytes). Without
+    ``row_norms`` every row is restored at one shared scale, the mean centred
+    norm, stored as one more float32 in the model. With ``row_norms`` each row
+    also keeps its centred norm as float16: 16 bits per row, counted in the
+    code bytes, so reconstruction restores the row's scale and not only its
+    direction.
     """
 
     def __init__(self, bits: int | None = None, row_norms: bool = False):
@@ -315,6 +318,9 @@ class CodecSpec:
     required: frozenset[str] = frozenset()
     optional: frozenset[str] = frozenset()
     role: str = "retrieval"
+    # Encodes through the SEMQ binding and native library, so a run that
+    # uses it records and checks their provenance (benchmarks/run.py).
+    semq_native: bool = False
 
 
 def faiss_codec(spec: dict) -> Codec:
@@ -367,20 +373,24 @@ REGISTRY = {
     "semq_quant": CodecSpec(
         lambda s: SemqQuant(s.get("bits")),
         optional=frozenset({"bits"}),
+        semq_native=True,
     ),
     "semq_quant_centred": CodecSpec(
         lambda s: SemqQuantCentred(s.get("bits"), s.get("row_norms", False)),
         optional=frozenset({"bits", "row_norms"}),
+        semq_native=True,
     ),
     "semq_phase": CodecSpec(
         lambda s: SemqPhase(s["sectors"]),
         frozenset({"sectors"}),
         role="angular_representation",
+        semq_native=True,
     ),
     "semq_orbit": CodecSpec(
         lambda s: SemqOrbit(s["scale"]),
         frozenset({"scale"}),
         role="comparison",
+        semq_native=True,
     ),
     "faiss_pq": CodecSpec(
         lambda s: FaissPQ(s["subquantizers"], s["bits"], s.get("seed", 20260921)),

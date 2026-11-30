@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "suite": "codec_quality",
+  "seed": 20260921,
+  "k": [
+    10
+  ],
+  "query_batch_size": 8,
+  "method_scoring": true,
+  "direction_scoring": true,
+  "uncertainty": {
+    "bootstrap_samples": 2000,
+    "confidence": 0.95,
+    "seed": 20260921
+  },
+  "methods": [
+    {
+      "id": "fp32",
+      "name": "fp32"
+    },
+    {
+      "id": "quant2",
+      "name": "semq_quant",
+      "bits": 2
+    },
+    {
+      "id": "quant2_centred_shared",
+      "name": "semq_quant_centred",
+      "bits": 2
+    },
+    {
+      "id": "quant2_centred",
+      "name": "semq_quant_centred",
+      "bits": 2,
+      "row_norms": true
+    },
+    {
+      "id": "quant4",
+      "name": "semq_quant",
+      "bits": 4
+    },
+    {
+      "id": "quant4_centred_shared",
+      "name": "semq_quant_centred",
+      "bits": 4
+    },
+    {
+      "id": "quant4_centred",
+      "name": "semq_quant_centred",
+      "bits": 4,
+      "row_norms": true
+    }
+  ]
+}
