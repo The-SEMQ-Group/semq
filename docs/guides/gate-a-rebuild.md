@@ -147,11 +147,16 @@ probability at most `1/(N+1)`. `within` uses two statistics, the changed
 ratio and the p99 hamming, so it rejects an unchanged rebuild with
 probability at most `2/(N+1)`. The per-row check adds a third, for at most `3/(N+1)`: 75% with 3 nulls, about 14% with 20. In
 practice it adds less, because hamming distances are integers and a tie with
-the largest null does not fail. When every null rebuild gave the same rows
-(`distinct_nulls` is `1`), the rebuild is deterministic: an unchanged
-rebuild gives those rows again, so the per-row check adds no false alarm. When the nulls vary, measure the floor
-from at least 20 nulls; `semq diff --per-row` prints a warning on stderr
-below that, without changing the exit code.
+the largest null does not fail.
+
+When every null rebuild gave the same rows (`distinct_nulls` is `1`), the
+sampled nulls agree with each other. That does not establish that the
+rebuild is deterministic: a state that occurs rarely can be absent from `N`
+nulls and still appear on the next rebuild, and the bounds above still
+apply to it. If the rebuild is deterministic, an unchanged rebuild gives
+those rows again and no check raises a false alarm. When the nulls vary,
+measure the floor from at least 20 nulls; `semq diff --per-row` prints a
+warning on stderr below that, without changing the exit code.
 
 The benchmarks [measure both checks](../benchmarks/rebuild.md#false-alarms-and-detection-power)
 on SciFact rebuilds: false alarms against the bounds above, and how often
@@ -171,10 +176,25 @@ null changes hundreds of rows. The draws resample one pool, so the intervals
 describe that pool, not every future rebuild. A count of zero is not a rate
 of zero: with 2,000 draws its interval still reaches 0.18%.
 
-For a CI gate, measure the floor from at least 20 null rebuilds. With 3, the
-gate failed 8.7% of unchanged real rebuilds; with 10 and with 20, none. With
-20 the bound is 9.5% for any exchangeable rebuilds, whatever the noise, and
-both pools stayed at or below 5.5%.
+For a CI gate, choose the number of nulls from the false-alarm rate you can
+accept. To keep the bound at or below a rate `a`, `within` needs
+`N >= 2/a - 1` exchangeable nulls and `within` with the per-row check needs
+`N >= 3/a - 1`:
+
+| Acceptable false-alarm rate | Nulls for `within` | Nulls with the per-row check |
+| ---: | ---: | ---: |
+| 15% | 13 | 19 |
+| 10% | 19 | 29 |
+| 5% | 39 | 59 |
+
+Measure the floor from at least 20 null rebuilds. With 20 exchangeable
+nulls the bound for `within` is 2/21, or 9.5%, whatever the noise; with the
+per-row check the union bound is 3/21, or 14.3%. The observed rates were
+lower: over 2,000 draws from the fixed pool of real rebuilds, `within`
+rejected 8.7% of the held-out rebuilds with 3 nulls and none with 10 or
+with 20, and in both pools it stayed at or below 5.5% with 20. Those are
+rates over draws from one pool, not the rate of your rebuilds; the bound is
+the figure that holds for any exchangeable rebuilds.
 
 ## Read a diff
 
