@@ -226,7 +226,8 @@ and the gate.
        bound to this reference, config and id kind.
     3. The gate. A candidate is within the floor when it removes no rows,
        changes no more of the shared rows than the floor's ratio, stays within
-       its hamming bound, and keeps `encoder` and `encoder_revision`.
+       its hamming bound, and keeps `encoder`, `encoder_revision` and any
+       centring fingerprint.
 
 === "Rust"
 
@@ -291,7 +292,8 @@ and the gate.
        bound to this reference, config and id kind.
     3. The gate. A candidate is within the floor when it removes no rows,
        changes no more of the shared rows than the floor's ratio, stays within
-       its hamming bound, and keeps `encoder` and `encoder_revision`.
+       its hamming bound, and keeps `encoder`, `encoder_revision` and any
+       centring fingerprint.
 
 === "Go"
 
@@ -377,7 +379,8 @@ and the gate.
        bound to this reference, config and id kind.
     3. The gate. A candidate is within the floor when it removes no rows,
        changes no more of the shared rows than the floor's ratio, stays within
-       its hamming bound, and keeps `encoder` and `encoder_revision`.
+       its hamming bound, and keeps `encoder`, `encoder_revision` and any
+       centring fingerprint.
 
 === "TypeScript"
 
@@ -429,7 +432,8 @@ and the gate.
        bound to this reference, config and id kind.
     3. The gate. A candidate is within the floor when it removes no rows,
        changes no more of the shared rows than the floor's ratio, stays within
-       its hamming bound, and keeps `encoder` and `encoder_revision`.
+       its hamming bound, and keeps `encoder`, `encoder_revision` and any
+       centring fingerprint.
 
 ## 4. Check the result
 

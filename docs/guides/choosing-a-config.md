@@ -113,10 +113,13 @@ the mean and a scale for each normalized residual, both kept by you.
 Retrieval measurements of centred QUANT in the benchmark suite score rows
 restored to the original space with the mean and a scale. Its strongest
 variant stores each row's residual norm as an extra float16, 16 bits per row
-that an SDK encoding does not contain; the variant with one shared scale for
-all rows gained less, and on one model and dataset scored below plain QUANT
-at 4 bits. Do not read those results as the quality of the centred
-representatives alone. Measure the representation you will search.
+that an SDK encoding does not contain. The variant with one shared scale for
+all rows gained less. With inner-product scoring of the restored rows it
+scored below plain QUANT at 4 bits on one of the four E5 and bge inputs
+measured; with cosine scoring of the restored rows it scored below plain
+QUANT at 4 bits on all four. Do not read those results as the quality of the
+centred representatives alone. Measure the representation you will search,
+with the scoring you will use.
 
 See the [API reference](../reference/index.md) for the other bindings.
 
