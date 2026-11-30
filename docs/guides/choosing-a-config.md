@@ -103,9 +103,20 @@ different means can pack to the same bytes without describing the same
 vectors. A changed, added or removed fingerprint therefore fails the
 [rebuild gate](gate-a-rebuild.md) in both modes with the reason `encoder`,
 and `Floor.measure` rejects such a diff as a null. That covers a move
-between centred and plain QUANT in either direction. Decode returns QUANT
-representatives in centred space. Reconstruction in the original space
-requires the mean and a scale for the normalized residual.
+between centred and plain QUANT in either direction.
+
+Decode returns QUANT representatives in centred space: directions of the
+normalized residuals, without the mean and without each row's residual norm.
+The encoding stores neither. Reconstruction in the original space requires
+the mean and a scale for each normalized residual, both kept by you.
+
+Retrieval measurements of centred QUANT in the benchmark suite score rows
+restored to the original space with the mean and a scale. Its strongest
+variant stores each row's residual norm as an extra float16, 16 bits per row
+that an SDK encoding does not contain; the variant with one shared scale for
+all rows gained less, and on one model and dataset scored below plain QUANT
+at 4 bits. Do not read those results as the quality of the centred
+representatives alone. Measure the representation you will search.
 
 See the [API reference](../reference/index.md) for the other bindings.
 
