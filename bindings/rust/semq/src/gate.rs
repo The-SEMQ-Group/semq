@@ -56,7 +56,7 @@ pub enum Reason {
     ChangedRatio,
     /// The p99 hamming is above the floor's.
     Hamming,
-    /// `encoder` or `encoder_revision` changed.
+    /// `encoder`, `encoder_revision` or the centring fingerprint changed.
     Encoder,
     /// Per-row check: a row changed more than any row of any null.
     RowAboveMax,

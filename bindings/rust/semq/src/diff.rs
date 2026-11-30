@@ -270,8 +270,8 @@ impl Diff {
     /// `true` iff the candidate is within `floor`: it shares at least one
     /// row with the reference, removes none, changes at most
     /// `changed_rows / total_rows` of the shared rows, its p99 hamming does
-    /// not exceed `floor.hamming()`, and it changes neither `encoder` nor
-    /// `encoder_revision`. Exact integer arithmetic in the core.
+    /// not exceed `floor.hamming()`, and it changes none of `encoder`,
+    /// `encoder_revision` and the centring fingerprint `semq.quant.centre.v1`. Exact integer arithmetic in the core.
     /// `Incompatible` when the floor was measured under another config or
     /// id kind, or against another reference than this diff's.
     pub fn within(&self, floor: &Floor) -> Result<bool> {

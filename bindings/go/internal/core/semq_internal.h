@@ -44,6 +44,10 @@
 /*  Handle layouts                                                            */
 /* -------------------------------------------------------------------------- */
 
+/* Manifest key that records the centring mean's fingerprint. Written by
+ * semq_codec_encode_centred and compared by the floor and the gate. */
+#define SEMQI_CENTRE_KEY "semq.quant.centre.v1"
+
 #define SEMQI_HEADER_BYTES 28u  /* magic(4) version(2) config(13) kind(1) n(8) */
 #define SEMQI_FOOTER_BYTES 64u
 #define SEMQI_S_OFFSET      6u  /* S starts after magic + version */

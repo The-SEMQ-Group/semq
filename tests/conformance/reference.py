@@ -429,6 +429,11 @@ def validate_floor(floor: dict[str, Any]) -> None:
     floor_from_value(floor)
 
 
+# A change to one of these keys (changed, added or removed) fails the gate and
+# disqualifies a null: the encoder, its revision, and the centring fingerprint.
+GATE_KEYS = {"encoder", "encoder_revision", "semq.quant.centre.v1"}
+
+
 def compatible(report: dict[str, Any], floor: dict[str, Any]) -> bool:
     return (
         floor["config"] == report["config"]
@@ -447,7 +452,7 @@ def evaluate(report: dict[str, Any], floor: dict[str, Any], per_row: bool = Fals
         "removed_rows": bool(report["removed"]),
         "changed_ratio": len(report["changed"]) * floor["total_rows"] > floor["changed_rows"] * n_common,
         "hamming": p99(hammings) > floor["hamming"],
-        "encoder": bool({"encoder", "encoder_revision"} & set(report["manifest_changes"])),
+        "encoder": bool(GATE_KEYS & set(report["manifest_changes"])),
         "row_above_max": False,
     }
     rows = [i for i, h in report["changed"] if h > floor["max_hamming"]] if per_row else []
@@ -475,7 +480,7 @@ def measure(reports: list[dict[str, Any]], contents: list[bytes] | None = None) 
         assert r["reference_id"] == first["reference_id"]
         n_common = r["n_unchanged"] + len(r["changed"])
         assert n_common > 0 and not r["added"] and not r["removed"]
-        assert not ({"encoder", "encoder_revision"} & set(r["manifest_changes"]))
+        assert not (GATE_KEYS & set(r["manifest_changes"]))
         pair = (len(r["changed"]), n_common)
         if best is None or pair[0] * best[1] > best[0] * pair[1]:
             best = pair

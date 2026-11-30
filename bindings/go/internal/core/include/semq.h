@@ -246,6 +246,24 @@ SEMQ_API semq_status_t semq_codec_encode(const semq_codec_t* codec, const semq_i
                                          uint32_t n_pairs, semq_encoding_t** out,
                                          semq_error_t* err);
 
+/**
+ * Encode with a QUANT codec after subtracting a fixed mean and normalizing
+ * each residual to unit length. Vectors have the same layout as in
+ * ::semq_codec_encode and may have any norm. `mean` must hold `cfg.dim`
+ * finite float32 coordinates. Inputs canonicalize subnormals and signed
+ * zeros to +0 before subtraction. Residuals with zero norm are rejected.
+ * The manifest gains the reserved key `semq.quant.centre.v1` with the
+ * lowercase SHA-256 of the canonical little-endian float32 mean bytes.
+ * A diff whose two states differ in that key (changed, added or removed)
+ * is never within a floor and is not a valid null for ::semq_floor_measure.
+ * Decode returns representatives in centred space. Keep the mean separately
+ * if needed for future encodes or reconstruction.
+ */
+SEMQ_API semq_status_t semq_codec_encode_centred(const semq_codec_t* codec, const semq_ids_t* ids,
+                                                 const float* vectors, const float* mean,
+                                                 const semq_pair_t* manifest, uint32_t n_pairs,
+                                                 semq_encoding_t** out, semq_error_t* err);
+
 /** Representatives, `n × dim` float32, row `i` for `ids[i]`. Not normalized. */
 SEMQ_API semq_status_t semq_codec_decode(const semq_codec_t* codec, const semq_encoding_t* enc,
                                          float* out, semq_error_t* err);
@@ -418,7 +436,8 @@ SEMQ_API void semq_floor_free(semq_floor_t* floor);
  *  All nulls MUST share config, id kind and reference state_id
  *  (`Incompatible` otherwise, `field` = the offending index) and each MUST
  *  be a valid null: rows in common, nothing added or removed, no change to
- *  `encoder` or `encoder_revision` (`InvalidInput`, `field` = index). The
+ *  `encoder`, `encoder_revision` or the centring fingerprint
+ *  `semq.quant.centre.v1` (`InvalidInput`, `field` = index). The
  *  result records `nulls = k` and no per-row data, so its JSON form is the
  *  one SEMQ 1.0 reads. */
 SEMQ_API semq_status_t semq_floor_measure(const semq_diff_t* const* nulls, uint32_t k,
@@ -468,8 +487,9 @@ SEMQ_API semq_status_t semq_floor_load(const uint8_t* buf, uint64_t len, semq_fl
                                        semq_error_t* err);
 /** `*out = 1` iff the diff is within the floor (exact integer arithmetic):
  *  rows in common, nothing removed, changed ratio and p99 hamming at most
- *  the floor's, and no change to `encoder` or `encoder_revision`. The
- *  floor MUST match the diff's config, id kind and reference state_id
+ *  the floor's, and no change to `encoder`, `encoder_revision` or the
+ *  centring fingerprint `semq.quant.centre.v1` (changed, added or removed).
+ *  The floor MUST match the diff's config, id kind and reference state_id
  *  (`Incompatible` otherwise). */
 SEMQ_API semq_status_t semq_diff_within(const semq_diff_t* diff, const semq_floor_t* floor,
                                         int* out, semq_error_t* err);
@@ -484,7 +504,7 @@ typedef enum {
     SEMQ_REASON_REMOVED_ROWS   = 2,   /**< the candidate removed rows */
     SEMQ_REASON_CHANGED_RATIO  = 4,   /**< more of the shared rows changed than the floor's ratio */
     SEMQ_REASON_HAMMING        = 8,   /**< the p99 hamming is above the floor's */
-    SEMQ_REASON_ENCODER        = 16,  /**< `encoder` or `encoder_revision` changed */
+    SEMQ_REASON_ENCODER        = 16,  /**< `encoder`, `encoder_revision` or the centring fingerprint changed */
     SEMQ_REASON_ROW_ABOVE_MAX  = 32   /**< per-row check: a row changed more than any null row */
 } semq_reason_t;
 
