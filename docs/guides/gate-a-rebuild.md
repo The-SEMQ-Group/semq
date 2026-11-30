@@ -152,9 +152,13 @@ the largest null does not fail.
 When every null rebuild gave the same rows (`distinct_nulls` is `1`), the
 sampled nulls agree with each other. That does not establish that the
 rebuild is deterministic: a state that occurs rarely can be absent from `N`
-nulls and still appear on the next rebuild, and the bounds above still
-apply to it. If the rebuild is deterministic, an unchanged rebuild gives
-those rows again and no check raises a false alarm. When the nulls vary,
+nulls and still appear on the next rebuild, where it fails the gate. The
+bounds above average over the draw of the nulls as well as the candidate;
+they do not bound the false-alarm rate given the nulls you observed. A
+rebuild that differs from the reference one time in five still fails one
+time in five against a floor of 20 nulls that all matched. If the rebuild is
+deterministic, an unchanged rebuild gives those rows again and no check
+raises a false alarm. When the nulls vary,
 measure the floor from at least 20 nulls; `semq diff --per-row` prints a
 warning on stderr below that, without changing the exit code.
 
