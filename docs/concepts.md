@@ -69,7 +69,9 @@ as declared". Two Encodings are equal when their `state_id` is equal.
 
 The **manifest** is a set of string pairs stored verbatim and never
 verified. The keys `encoder` and `encoder_revision` are conventions: a diff
-reports changes to them, and the CLI gate fails when they change. Two empty
+reports changes to them, and the gate fails when they change. The gate
+treats the centring fingerprint `semq.quant.centre.v1`, which centred QUANT
+writes, the same way. Two empty
 manifests do not attest that the same encoder was used.
 
 `save` and `load` move an Encoding through the `.semq`
@@ -95,7 +97,7 @@ measured: the config, the id kind, the reference's `state_id` and how many
 nulls went in. A diff is `within` a floor when it removes no rows, shares at
 least one row with the reference, changes no more than the floor's ratio of
 the shared rows, its p99 hamming does not exceed the floor's, and it changes
-neither `encoder` nor `encoder_revision`. Added rows and other manifest
+none of `encoder`, `encoder_revision` and the centring fingerprint. Added rows and other manifest
 changes do not affect the verdict; the arithmetic is exact integer
 arithmetic. Applying a floor to a diff of another reference, config or id
 kind is `Incompatible` rather than a verdict. The floor describes observed

@@ -83,7 +83,8 @@ class Codec:
         """Subtract a fixed float32 mean of shape ``[dim]``, normalize each row and apply QUANT.
 
         Reuse the same mean across batches. Zero residuals raise InvalidInput.
-        The manifest records the mean's fingerprint. Decode stays in centred space.
+        The manifest records the mean's fingerprint; a diff that changes, adds or
+        removes it fails the gate. Decode stays in centred space.
         """
         if not isinstance(mean, np.ndarray) or mean.dtype != np.float32 or mean.shape != (self._config.dim,):
             raise InvalidInput(f"mean must be a numpy float32 array of shape ({self._config.dim},)")

@@ -21,7 +21,8 @@ const encoder = new TextEncoder();
  * A diff is within the floor when it removes no rows, shares at least one
  * row with its reference, changes at most `changedRows / totalRows` of the
  * shared rows, its p99 hamming does not exceed `hamming`, and it changes
- * neither `encoder` nor `encoder_revision`. Applying a floor to a diff of
+ * none of `encoder`, `encoder_revision` and the centring fingerprint
+ * `semq.quant.centre.v1`. Applying a floor to a diff of
  * another config, id kind or reference throws `Incompatible`. No
  * probabilistic coverage is claimed.
  *
@@ -99,7 +100,7 @@ export class Floor {
    * within the result. `Incompatible` when the nulls differ in config, id
    * kind or reference (`field` is the offending index); `InvalidInput` when
    * one is not a null: rows added or removed, none in common, or a change to
-   * `encoder` or `encoder_revision`. The floor records no per-row data.
+   * `encoder`, `encoder_revision` or the centring fingerprint. The floor records no per-row data.
    */
   static measure(nullDiffs: Diff[]): Floor;
   /**

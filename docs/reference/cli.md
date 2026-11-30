@@ -6,7 +6,7 @@ never encodes: states come from the binding APIs.
 | Command | What it does | Exit codes |
 | --- | --- | --- |
 | `semq show FILE [--json] [--limit N]` | Load and verify a file, print its config, id kind, row count, identities, manifest and first ids | `0`; `2` if the file is invalid |
-| `semq diff REF NEW [--floor FLOOR.json [--per-row]] [--json] [--limit N]` | Report what changed between two states; with `--floor`, gate the candidate; with `--per-row`, also fail on any changed row above the floor's `max_hamming` | `0` report, or gate passed; `1` gate failed (a changed `encoder` or `encoder_revision` fails it); `2` could not evaluate, including a floor of another reference, config or id kind, and `--per-row` with a floor without per-row data |
+| `semq diff REF NEW [--floor FLOOR.json [--per-row]] [--json] [--limit N]` | Report what changed between two states; with `--floor`, gate the candidate; with `--per-row`, also fail on any changed row above the floor's `max_hamming` | `0` report, or gate passed; `1` gate failed (a changed `encoder`, `encoder_revision` or centring fingerprint `semq.quant.centre.v1` fails it); `2` could not evaluate, including a floor of another reference, config or id kind, and `--per-row` with a floor without per-row data |
 | `semq floor REF NULL... [--min-nulls N] [--per-row]` | Measure a floor from null rebuilds of `REF`; writes only JSON to stdout; with `--per-row`, also record `max_hamming` and `distinct_nulls` | `0`; `2` if any input is not a valid null diff or fewer than `N` nulls are given (default 3) |
 | `semq version [--json]` | Print `BuildInfo` plus platform, architecture and runtime | `0`; `2` if the core cannot be loaded |
 

@@ -231,7 +231,8 @@ func (d *Diff) Units(id ID) ([]Unit, error) {
 // Within reports whether the candidate is within f: at least one row in
 // common, no removed rows, at most f.ChangedRows()/f.TotalRows() of the
 // common rows changed, p99 of the hamming distances at most f.Hamming() and
-// no change to the manifest keys encoder or encoder_revision. Exact integer
+// no change to the manifest keys encoder, encoder_revision or
+// semq.quant.centre.v1 (the centring fingerprint). Exact integer
 // arithmetic in the core. IncompatibleError when f was measured against
 // another config, id kind or reference than this diff's.
 func (d *Diff) Within(f *Floor) (bool, error) {

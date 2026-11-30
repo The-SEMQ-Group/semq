@@ -98,7 +98,12 @@ row with zero residual produces `InvalidInput`.
 Keep the mean with your model configuration. The encoding stores its
 SHA-256 fingerprint under `semq.quant.centre.v1` in the manifest. Concatenation
 requires matching manifests, and a diff reports changes to the fingerprint.
-Use the same mean for states you intend to compare. Decode returns QUANT
+Use the same mean for states you intend to compare: rows centred with
+different means can pack to the same bytes without describing the same
+vectors. A changed, added or removed fingerprint therefore fails the
+[rebuild gate](gate-a-rebuild.md) in both modes with the reason `encoder`,
+and `Floor.measure` rejects such a diff as a null. That covers a move
+between centred and plain QUANT in either direction. Decode returns QUANT
 representatives in centred space. Reconstruction in the original space
 requires the mean and a scale for the normalized residual.
 

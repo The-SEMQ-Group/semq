@@ -72,7 +72,8 @@ echo "exit $?"
 ```
 
 Exit `0` means the candidate is within the floor. Exit `1` means it is not;
-a changed `encoder` or `encoder_revision` is never within. Exit `2` means the
+a changed `encoder`, `encoder_revision` or centring fingerprint
+(`semq.quant.centre.v1`) is never within. Exit `2` means the
 gate could not be evaluated (invalid file, invalid floor, or a floor measured
 against another reference, config or id kind).
 Changed manifest keys are listed on stderr; the verdict is computed by the core. Add `--json` for
@@ -155,8 +156,8 @@ each check catches a changed document.
 
 `within` is true only if the candidate removed no rows, shares at least one
 row with the reference, changed no more than the floor's ratio of the shared
-rows, its p99 hamming is at most the floor's, and neither `encoder` nor
-`encoder_revision` changed. Added rows do not affect it; they are listed so
+rows, its p99 hamming is at most the floor's, and none of `encoder`,
+`encoder_revision` and the centring fingerprint changed. Added rows do not affect it; they are listed so
 you can judge them. The floor is an envelope of what you observed, taken
 component-wise over the nulls; it does not estimate the probability of the
 next rebuild. The bound in step 4 holds only if the nulls and the candidate

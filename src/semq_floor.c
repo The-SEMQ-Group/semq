@@ -9,6 +9,9 @@
 
 static const char RESERVED_ENCODER[]  = "encoder";
 static const char RESERVED_REVISION[] = "encoder_revision";
+/* Preprocessing: rows centred with different means, or centred and plain
+ * rows, are not comparable even when their packed bytes coincide. */
+static const char RESERVED_CENTRE[]   = SEMQI_CENTRE_KEY;
 
 int semqi_mul_le(uint64_t a, uint64_t b, uint64_t c, uint64_t d) {
     /* 64x64 -> 128 via 32-bit limbs; compare (hi, lo) pairs. */
@@ -50,9 +53,16 @@ static semq_status_t p99(const uint64_t* values, uint64_t m, uint64_t* out, semq
     return SEMQ_OK;
 }
 
+static int key_is(const semq_manifest_change_t* m, const char* key, size_t len) {
+    return m->key_len == len && memcmp(m->key, key, len) == 0;
+}
+
+/* A manifest change (value changed, key added or key removed) that makes
+ * the two states incomparable: it fails the gate and is not a valid null. */
 static int is_reserved(const semq_manifest_change_t* m) {
-    return (m->key_len == sizeof(RESERVED_ENCODER) - 1u && memcmp(m->key, RESERVED_ENCODER, m->key_len) == 0)
-        || (m->key_len == sizeof(RESERVED_REVISION) - 1u && memcmp(m->key, RESERVED_REVISION, m->key_len) == 0);
+    return key_is(m, RESERVED_ENCODER, sizeof(RESERVED_ENCODER) - 1u)
+        || key_is(m, RESERVED_REVISION, sizeof(RESERVED_REVISION) - 1u)
+        || key_is(m, RESERVED_CENTRE, sizeof(RESERVED_CENTRE) - 1u);
 }
 
 static int has_reserved_change(const semq_diff_t* d) {
@@ -287,7 +297,7 @@ SEMQ_API semq_status_t semq_floor_measure_for(const semq_diff_t* const* diffs, u
             return SEMQI_INVALID(err, SEMQ_NONE, i, "null diff adds or removes rows");
         }
         if (has_reserved_change(d)) {
-            return SEMQI_INVALID(err, SEMQ_NONE, i, "null diff changes encoder or encoder_revision");
+            return SEMQI_INVALID(err, SEMQ_NONE, i, "null diff changes encoder, encoder_revision or the centring fingerprint");
         }
         /* Largest ratio changed / common, compared exactly. */
         if (i == 0u || !semqi_mul_le(d->n_changed, best_common, best_changed, n_common)) {

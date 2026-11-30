@@ -40,7 +40,7 @@ const (
 	ReasonRemovedRows  Reason = "removed_rows"   // the candidate removed rows
 	ReasonChangedRatio Reason = "changed_ratio"  // more shared rows changed than the floor's ratio
 	ReasonHamming      Reason = "hamming"        // the p99 hamming is above the floor's
-	ReasonEncoder      Reason = "encoder"        // encoder or encoder_revision changed
+	ReasonEncoder      Reason = "encoder"        // encoder, encoder_revision or the centring fingerprint changed
 	ReasonRowAboveMax  Reason = "row_above_max"  // per-row check: a row changed more than any null row
 )
 

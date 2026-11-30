@@ -366,7 +366,7 @@ SEMQ_API semq_status_t semq_codec_encode_centred(const semq_codec_t* codec, cons
     uint8_t hex[2u * SEMQ_DIGEST_BYTES];
     semq_status_t s = hash_mean(mean, codec->config.dim, hex, err);
     if (s != SEMQ_OK) return s;
-    static const uint8_t key[] = "semq.quant.centre.v1";
+    static const uint8_t key[] = SEMQI_CENTRE_KEY;
     semq_pair_t* pairs = (semq_pair_t*)semqi_alloc((uint64_t)(n_pairs + 1u) * sizeof(*pairs));
     if (pairs == NULL) return SEMQI_NOMEM(err);
     if (n_pairs > 0u) memcpy(pairs, manifest, (size_t)n_pairs * sizeof(*pairs));

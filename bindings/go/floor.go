@@ -24,8 +24,8 @@ const FloorVersion = "semq-floor/1"
 // every null diff was taken against. A diff is within it when it removes no
 // rows, shares at least one row with its reference, changes at most
 // ChangedRows/TotalRows of the shared rows, its p99 hamming does not exceed
-// Hamming and it changes neither of the manifest keys encoder and
-// encoder_revision. No probabilistic coverage is claimed.
+// Hamming and it changes none of the manifest keys encoder,
+// encoder_revision and semq.quant.centre.v1 (the centring fingerprint). No probabilistic coverage is claimed.
 //
 // A Floor from MeasureFloorFor with PerRow also records the per-row data
 // the per-row check of Diff.Evaluate needs: MaxHamming, the largest hamming
@@ -127,7 +127,8 @@ func NewFloor(config CodecConfig, kind IDKind, referenceID [32]byte, nulls, chan
 // is within the result and Nulls reports how many there were. All nulls
 // must share config, id kind and reference (else IncompatibleError with
 // Field = diff index), and each must have rows in common, nothing added or
-// removed and no change to the manifest keys encoder or encoder_revision
+// removed and no change to the manifest keys encoder, encoder_revision or
+// semq.quant.centre.v1
 // (else InvalidInputError with Field = diff index). The floor records no
 // per-row data; see MeasureFloorFor.
 func MeasureFloor(nulls []*Diff) (*Floor, error) {

@@ -23,7 +23,8 @@ use crate::ids::{ptr_or_null, IdKind};
 /// A diff is within the floor when it shares at least one row with its
 /// reference, removes none, changes at most `changed_rows / total_rows` of
 /// the shared rows, its p99 hamming does not exceed `hamming`, and it
-/// changes neither `encoder` nor `encoder_revision`. Applying a floor to a
+/// changes none of `encoder`, `encoder_revision` and the centring
+/// fingerprint `semq.quant.centre.v1`. Applying a floor to a
 /// diff of another config, id kind or reference is `Incompatible`. No
 /// probabilistic coverage is claimed.
 ///
@@ -93,8 +94,8 @@ impl Floor {
     /// is within the result. The diffs must share config, id kind and
     /// reference (`Incompatible`, `field` = the index of the offending
     /// diff), and each must be a valid null: it shares at least one row
-    /// with its reference, adds and removes nothing, and leaves `encoder`
-    /// and `encoder_revision` unchanged (`InvalidInput`, `field` = index).
+    /// with its reference, adds and removes nothing, and leaves `encoder`,
+    /// `encoder_revision` and the centring fingerprint unchanged (`InvalidInput`, `field` = index).
     ///
     /// Takes any iterable of diffs: a `Vec<Diff>` or a slice by reference,
     /// `[&d1, &d2]`, or an iterator. The floor records no per-row data; see

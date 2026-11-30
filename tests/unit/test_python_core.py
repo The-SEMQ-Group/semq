@@ -163,6 +163,39 @@ def test_centred_quant_mean_identity_and_errors(codec: Codec) -> None:
     assert caught.value.row is None and caught.value.field == 2
 
 
+def test_changed_centring_fails_the_gate_and_is_not_a_null(codec: Codec) -> None:
+    # [1, 4, 0, 0] minus either mean normalizes to [0, 1, 0, 0]: the packed
+    # rows coincide, so only the fingerprint tells the two centrings apart.
+    key = "semq.quant.centre.v1"
+    vectors = np.array([[1, 4, 0, 0]], dtype=np.float32)
+    mean = np.array([1, 0, 0, 0], dtype=np.float32)
+    other_mean = np.array([1, 1, 0, 0], dtype=np.float32)
+    unit = np.array([[0, 1, 0, 0]], dtype=np.float32)
+    centred = codec.encode_centred(vectors, ids=[9], mean=mean)
+    recentred = codec.encode_centred(vectors, ids=[9], mean=other_mean)
+    plain = codec.encode(unit, ids=[9])
+    assert centred.content_digest == recentred.content_digest == plain.content_digest
+
+    # reference -> candidate: fingerprint changed, removed (centred to plain), added.
+    for reference, rebuilt, candidate in [
+        (centred, codec.encode_centred(vectors, ids=[9], mean=mean), recentred),
+        (centred, codec.encode_centred(vectors, ids=[9], mean=mean), plain),
+        (plain, codec.encode(unit, ids=[9]), centred),
+    ]:
+        null = reference.diff(rebuilt)
+        diff = reference.diff(candidate)
+        assert not diff.changed and list(diff.manifest_changes) == [key]
+        for per_row in (False, True):
+            floor = Floor.measure([null], per_row=per_row)
+            assert null.evaluate(floor, per_row=per_row).passed
+            verdict = diff.evaluate(floor, per_row=per_row)
+            assert (verdict.passed, verdict.reasons, verdict.rows) == (False, ("encoder",), [])
+            assert not diff.within(floor)
+            with pytest.raises(InvalidInput, match="centring fingerprint") as caught:
+                Floor.measure([null, diff], per_row=per_row)
+            assert caught.value.field == 1
+
+
 # ---------------------------------------------------------------------------
 # Surface
 # ---------------------------------------------------------------------------

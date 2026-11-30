@@ -189,8 +189,8 @@ from the JSON form.
 **`Floor.measure(null_diffs)`.** Every null must share the config, the id
 kind and the reference of the first (else `Incompatible`, naming the index),
 and must be a valid null: rows in common, nothing added or removed, no
-change to `encoder` or `encoder_revision` (else `InvalidInput`, naming the
-index). Then `(changed_rows, total_rows)` is the pair
+change to `encoder`, `encoder_revision` or the centring fingerprint
+`semq.quant.centre.v1` (else `InvalidInput`, naming the index). Then `(changed_rows, total_rows)` is the pair
 `(len(changed), n_common)` with the largest ratio among the nulls, compared
 exactly by cross-multiplication; `hamming` is the largest per-null p99 of
 the hamming distances; `nulls` is the count of nulls. The floor records no
@@ -226,7 +226,11 @@ len(changed)`, the diff is within the floor when all of these hold:
    compared exactly, never in floating point;
 4. the p99 of the hamming distances over `changed` is at most
    `floor.hamming` (`0` when nothing changed);
-5. `manifest_changes` contains neither `encoder` nor `encoder_revision`.
+5. `manifest_changes` contains none of `encoder`, `encoder_revision` and
+   the centring fingerprint `semq.quant.centre.v1`. A key that one state has
+   and the other lacks is a change, so a centred state is never within a
+   floor of a plain reference, nor the reverse. The failed check is reported
+   as `encoder`.
 
 Added rows and other manifest changes do not affect the verdict. Every null
 used to measure a floor is within it. The envelope is taken component by

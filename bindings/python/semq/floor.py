@@ -39,8 +39,9 @@ class Floor:
     A diff is within the floor when it removes no rows, shares at least one
     row with its reference, changes at most ``changed_rows / total_rows`` of
     the shared rows, the nearest-rank p99 of its changed-row hamming
-    distances does not exceed ``hamming``, and it changes neither
-    ``encoder`` nor ``encoder_revision``. Added rows do not affect the
+    distances does not exceed ``hamming``, and it changes none of
+    ``encoder``, ``encoder_revision`` and the centring fingerprint
+    ``semq.quant.centre.v1``. Added rows do not affect the
     verdict. Applying a floor to a diff of another config, id kind or
     reference raises ``Incompatible``. The floor describes what was
     observed; it claims no probabilistic coverage of the next rebuild.

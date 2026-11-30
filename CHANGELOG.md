@@ -13,7 +13,10 @@ surface.
 
 - Opt-in [centred QUANT](docs/guides/choosing-a-config.md#centre-rows-before-quant)
   subtracts a supplied mean and normalizes each residual before fixed QUANT.
-  The encoding records the mean's fingerprint in the manifest. Available in C
+  The encoding records the mean's fingerprint in the manifest. A diff that
+  changes, adds or removes the fingerprint fails the gate with the reason
+  `encoder`, with and without the per-row check, and is rejected as a null
+  by `Floor.measure`. Available in C
   as `semq_codec_encode_centred`, Python and Rust as `encode_centred`, Go as
   `EncodeCentred`, and TypeScript as `encodeCentred`.
 

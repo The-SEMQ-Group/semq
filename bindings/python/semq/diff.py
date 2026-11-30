@@ -205,8 +205,9 @@ class Diff:
         """True iff the candidate is within ``floor`` (exact integer arithmetic in the core).
 
         The floor must have been measured with this diff's config, id kind
-        and reference; otherwise ``Incompatible``. A change to ``encoder``
-        or ``encoder_revision`` is never within.
+        and reference; otherwise ``Incompatible``. A change to ``encoder``,
+        ``encoder_revision`` or the centring fingerprint
+        ``semq.quant.centre.v1`` is never within.
         """
         if not isinstance(floor, Floor):
             raise InvalidInput("within takes a Floor")
