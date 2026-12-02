@@ -1,0 +1,929 @@
+{
+  "dataset": {
+    "arrays": {
+      "corpus": {
+        "dtype": "float32",
+        "sha256": "07a2bd04585648f89bf8f5cb1cb07642146156c0d8639185359c31a97efcd967",
+        "shape": [
+          57638,
+          384
+        ]
+      },
+      "corpus_ids": {
+        "dtype": "<U6",
+        "sha256": "4ae5eb4e83b53840bc6c182751cd22acb7f1b8798c3d962308741c820ee47792",
+        "shape": [
+          57638
+        ]
+      },
+      "fit": {
+        "dtype": "float32",
+        "sha256": "07a2bd04585648f89bf8f5cb1cb07642146156c0d8639185359c31a97efcd967",
+        "shape": [
+          57638,
+          384
+        ]
+      },
+      "qrel_document": {
+        "dtype": "int64",
+        "sha256": "3f68f530da4ce9346a88d76e25e93ff5982520b7e40f9b0abb6498a75dad84bc",
+        "shape": [
+          1706
+        ]
+      },
+      "qrel_query": {
+        "dtype": "int64",
+        "sha256": "259aad5e0d6d9fc0db324f903f83c45b8e669355c8f5d2a9982f75637bdfbd5a",
+        "shape": [
+          1706
+        ]
+      },
+      "qrel_score": {
+        "dtype": "float64",
+        "sha256": "0fcfe183fd8765a92472c70e5c6094318db9addb592b366954eadcbe07d8d7d3",
+        "shape": [
+          1706
+        ]
+      },
+      "queries": {
+        "dtype": "float32",
+        "sha256": "84f3a30218992d37f2dddd41f7f16378a644d6e4cbd0d895aa07b34bb506e428",
+        "shape": [
+          648,
+          384
+        ]
+      },
+      "query_ids": {
+        "dtype": "<U5",
+        "sha256": "447cf19546855427b65decff52fb45efedcaede60fff91364b4963aa4fae4775",
+        "shape": [
+          648
+        ]
+      }
+    },
+    "kind": "user_npz",
+    "preparation": {
+      "batch_size": 32,
+      "dataset": "fiqa",
+      "device": "mps:0",
+      "fit_policy": "transductive: full indexed corpus; no test queries or relevance used for fitting",
+      "model": {
+        "dimension": 384,
+        "document_prefix": "",
+        "max_length": 512,
+        "query_prefix": "Represent this sentence for searching relevant passages: ",
+        "repo": "BAAI/bge-small-en-v1.5",
+        "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+      },
+      "normalization": "L2; float32 embeddings",
+      "packages": {
+        "huggingface-hub": "0.36.2",
+        "numpy": "2.4.6",
+        "pyarrow": "24.0.0",
+        "sentence-transformers": "5.5.1",
+        "torch": "2.12.1",
+        "transformers": "4.45.2"
+      },
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "preparation_source_sha256": "19835c561e897efdfb2ef8ad763b3b2aad02bbfc42b389218fbc647bda9736fe",
+      "preprocessing": "strip title and text; join with one space; lexical string ID order",
+      "python": "3.11.15",
+      "schema_version": 1,
+      "seed": 20260921,
+      "source_files": {
+        "BeIR/fiqa-qrels/test.tsv": {
+          "revision": "252958f2d646e22cab6d0c72dd3f0d5de6d0655a",
+          "sha256": "6adc2a640dcdd22bb8b3858f89107adef2a7c3db20a63550dfa7a0f71e379e44"
+        },
+        "BeIR/fiqa/corpus/corpus-00000-of-00001.parquet": {
+          "revision": "979c07a7cb5ccc6ca009792241fa1250b98055dd",
+          "sha256": "b36bb07dab3bfad488190818828e749a52faf5ba391c1d51dac8b06064576f99"
+        },
+        "BeIR/fiqa/queries/queries-00000-of-00001.parquet": {
+          "revision": "979c07a7cb5ccc6ca009792241fa1250b98055dd",
+          "sha256": "e9b3863724ffd538d8efff19684ef8ae495bdbddd96b35e81bdc39e3e22860d6"
+        }
+      },
+      "sources": {
+        "corpus_file": "corpus/corpus-00000-of-00001.parquet",
+        "corpus_rows": 57638,
+        "license_declared_by_source": "CC-BY-SA-4.0",
+        "qrels_repo": "BeIR/fiqa-qrels",
+        "qrels_revision": "252958f2d646e22cab6d0c72dd3f0d5de6d0655a",
+        "queries_file": "queries/queries-00000-of-00001.parquet",
+        "repo": "BeIR/fiqa",
+        "revision": "979c07a7cb5ccc6ca009792241fa1250b98055dd",
+        "test_queries": 648
+      },
+      "split": "official test qrels; full corpus; only queries present in test qrels"
+    },
+    "scope": "user supplied; dataset/model provenance must accompany publication",
+    "sha256": "ec4c8061b9da8472348cc736fcf42e2d24a49410ff082ca9c7f00d72b3ec70df"
+  },
+  "memory": {
+    "reason": "no process-level collector",
+    "status": "not_measured"
+  },
+  "methods": [
+    {
+      "artifact": {
+        "file": "fp32.npz",
+        "file_bytes": 88532232,
+        "sha256": "2ff941a3a5a99d47cfbc8a99b2e55e3d7f0608f9904d4ee6d9fc0f6f92b45b8a"
+      },
+      "direction_scoring": {
+        "profile": "unit_query_unit_reconstruction_cosine_f64",
+        "quality": {
+          "direction_coordinate_mse": 0.0,
+          "retrieval": {
+            "10": {
+              "ndcg": 0.40347442843300146,
+              "ndcg_delta": 0.0,
+              "ndcg_delta_interval": {
+                "confidence": 0.95,
+                "eligible_queries": 648,
+                "lower": 0.0,
+                "mean_delta": 0.0,
+                "method": "paired_query_percentile_bootstrap",
+                "samples": 2000,
+                "seed": 20260921,
+                "status": "measured",
+                "upper": 0.0
+              },
+              "ndcg_eligible_queries": 648,
+              "ndcg_status": "measured",
+              "overlap": 1.0,
+              "reference_ndcg": 0.40347442843300146
+            }
+          },
+          "score_bias": 0.0,
+          "score_rmse": 0.0
+        },
+        "status": "measured"
+      },
+      "id": "fp32",
+      "method": {
+        "id": "fp32",
+        "name": "fp32"
+      },
+      "method_scoring": {
+        "status": "not_supported"
+      },
+      "quality": {
+        "coordinate_mse": 0.0,
+        "normalized_squared_error": 0.0,
+        "retrieval": {
+          "10": {
+            "ndcg": 0.40347442843300146,
+            "ndcg_delta": 0.0,
+            "ndcg_delta_interval": {
+              "confidence": 0.95,
+              "eligible_queries": 648,
+              "lower": 0.0,
+              "mean_delta": 0.0,
+              "method": "paired_query_percentile_bootstrap",
+              "samples": 2000,
+              "seed": 20260921,
+              "status": "measured",
+              "upper": 0.0
+            },
+            "ndcg_eligible_queries": 648,
+            "ndcg_status": "measured",
+            "overlap": 1.0,
+            "reference_ndcg": 0.40347442843300146
+          }
+        },
+        "score_bias": 0.0,
+        "score_rmse": 0.0,
+        "status": "measured"
+      },
+      "resolved_parameters": {},
+      "role": "retrieval",
+      "storage": {
+        "bytes_per_embedding": 1536.0,
+        "code_and_model_bytes": 88531968,
+        "code_bits_per_dimension": 32.0,
+        "code_bytes": 88531968,
+        "effective_bits_per_dimension": 32.0,
+        "model_bits_per_dimension": 0.0,
+        "model_bytes": 0,
+        "ratio_vs_fp32_payload": 1.0,
+        "scope": "array_payload_and_model; excludes file envelope, index and runtime memory"
+      }
+    },
+    {
+      "artifact": {
+        "file": "quant2.npz",
+        "file_bytes": 5534260,
+        "sha256": "b23f373c916b2ef038b6ebe4ce1273c0101101036d06abe81e37c2802893f2fe"
+      },
+      "direction_scoring": {
+        "profile": "unit_query_unit_reconstruction_cosine_f64",
+        "quality": {
+          "direction_coordinate_mse": 0.0009086385636294845,
+          "retrieval": {
+            "10": {
+              "ndcg": 0.380723403048172,
+              "ndcg_delta": -0.02275102538482941,
+              "ndcg_delta_interval": {
+                "confidence": 0.95,
+                "eligible_queries": 648,
+                "lower": -0.03146307987514282,
+                "mean_delta": -0.02275102538482941,
+                "method": "paired_query_percentile_bootstrap",
+                "samples": 2000,
+                "seed": 20260921,
+                "status": "measured",
+                "upper": -0.013511407142064146
+              },
+              "ndcg_eligible_queries": 648,
+              "ndcg_status": "measured",
+              "overlap": 0.7131172839506174,
+              "reference_ndcg": 0.40347442843300146
+            }
+          },
+          "score_bias": -0.185350742615929,
+          "score_rmse": 0.18701373774354857
+        },
+        "status": "measured"
+      },
+      "id": "quant2",
+      "method": {
+        "bits": 2,
+        "id": "quant2",
+        "name": "semq_quant"
+      },
+      "method_scoring": {
+        "status": "not_supported"
+      },
+      "quality": {
+        "coordinate_mse": 0.000828874416888218,
+        "normalized_squared_error": 0.31828779270043656,
+        "retrieval": {
+          "10": {
+            "ndcg": 0.3470459657611664,
+            "ndcg_delta": -0.056428462671834996,
+            "ndcg_delta_interval": {
+              "confidence": 0.95,
+              "eligible_queries": 648,
+              "lower": -0.06879383742964033,
+              "mean_delta": -0.056428462671834996,
+              "method": "paired_query_percentile_bootstrap",
+              "samples": 2000,
+              "seed": 20260921,
+              "status": "measured",
+              "upper": -0.04453551799662163
+            },
+            "ndcg_eligible_queries": 648,
+            "ndcg_status": "measured",
+            "overlap": 0.5817901234567902,
+            "reference_ndcg": 0.40347442843300146
+          }
+        },
+        "score_bias": -0.2492866421057839,
+        "score_rmse": 0.2507197418683862,
+        "status": "measured"
+      },
+      "resolved_parameters": {
+        "bins": 2,
+        "dim": 384,
+        "max_magnitude": 0.10206207633018494
+      },
+      "role": "retrieval",
+      "storage": {
+        "bytes_per_embedding": 96.00020819598181,
+        "code_and_model_bytes": 5533260,
+        "code_bits_per_dimension": 2.0,
+        "code_bytes": 5533248,
+        "effective_bits_per_dimension": 2.000004337416288,
+        "model_bits_per_dimension": 4.3374162878656445e-06,
+        "model_bytes": 12,
+        "ratio_vs_fp32_payload": 15.99996530074495,
+        "scope": "array_payload_and_model; excludes file envelope, index and runtime memory"
+      }
+    },
+    {
+      "artifact": {
+        "file": "quant2_centred_shared.npz",
+        "file_bytes": 5536282,
+        "sha256": "dacc10ca628b1f76b5e1ad1e121876c0833608d7efe18e3044d042ad24915934"
+      },
+      "direction_scoring": {
+        "profile": "unit_query_unit_reconstruction_cosine_f64",
+        "quality": {
+          "direction_coordinate_mse": 0.00014405870192159254,
+          "retrieval": {
+            "10": {
+              "ndcg": 0.3821040961418704,
+              "ndcg_delta": -0.02137033229113104,
+              "ndcg_delta_interval": {
+                "confidence": 0.95,
+                "eligible_queries": 648,
+                "lower": -0.029318801128776766,
+                "mean_delta": -0.02137033229113104,
+                "method": "paired_query_percentile_bootstrap",
+                "samples": 2000,
+                "seed": 20260921,
+                "status": "measured",
+                "upper": -0.013382027079659516
+              },
+              "ndcg_eligible_queries": 648,
+              "ndcg_status": "measured",
+              "overlap": 0.7708333333333334,
+              "reference_ndcg": 0.40347442843300146
+            }
+          },
+          "score_bias": 0.0021533283569361086,
+          "score_rmse": 0.02790157777517767
+        },
+        "status": "measured"
+      },
+      "id": "quant2_centred_shared",
+      "method": {
+        "bits": 2,
+        "id": "quant2_centred_shared",
+        "name": "semq_quant_centred"
+      },
+      "method_scoring": {
+        "status": "not_supported"
+      },
+      "quality": {
+        "coordinate_mse": 0.00014697384636905574,
+        "normalized_squared_error": 0.05643795995190979,
+        "retrieval": {
+          "10": {
+            "ndcg": 0.3506324506950984,
+            "ndcg_delta": -0.05284197773790302,
+            "ndcg_delta_interval": {
+              "confidence": 0.95,
+              "eligible_queries": 648,
+              "lower": -0.0661065716064281,
+              "mean_delta": -0.05284197773790302,
+              "method": "paired_query_percentile_bootstrap",
+              "samples": 2000,
+              "seed": 20260921,
+              "status": "measured",
+              "upper": -0.04046578050592695
+            },
+            "ndcg_eligible_queries": 648,
+            "ndcg_status": "measured",
+            "overlap": 0.5941358024691358,
+            "reference_ndcg": 0.40347442843300146
+          }
+        },
+        "score_bias": 0.002737478190360974,
+        "score_rmse": 0.015880078370041042,
+        "status": "measured"
+      },
+      "resolved_parameters": {
+        "bins": 2,
+        "dim": 384,
+        "max_magnitude": 0.10206207633018494,
+        "scale": 0.6334217190742493
+      },
+      "role": "retrieval",
+      "storage": {
+        "bytes_per_embedding": 96.02692668031507,
+        "code_and_model_bytes": 5534800,
+        "code_bits_per_dimension": 2.0,
+        "code_bytes": 5533248,
+        "effective_bits_per_dimension": 2.000560972506564,
+        "model_bits_per_dimension": 0.0005609725065639567,
+        "model_bytes": 1552,
+        "ratio_vs_fp32_payload": 15.995513478355134,
+        "scope": "array_payload_and_model; excludes file envelope, index and runtime memory"
+      }
+    },
+    {
+      "artifact": {
+        "file": "quant2_centred.npz",
+        "file_bytes": 5651312,
+        "sha256": "4235d260f4e9e03491d21a801de99eefe26c87d8d0918ff67d739b5fa2c7d1b7"
+      },
+      "direction_scoring": {
+        "profile": "unit_query_unit_reconstruction_cosine_f64",
+        "quality": {
+          "direction_coordinate_mse": 0.0001359233335627411,
+          "retrieval": {
+            "10": {
+              "ndcg": 0.39099199216377856,
+              "ndcg_delta": -0.012482436269222942,
+              "ndcg_delta_interval": {
+                "confidence": 0.95,
+                "eligible_queries": 648,
+                "lower": -0.019353505070511264,
+                "mean_delta": -0.012482436269222942,
+                "method": "paired_query_percentile_bootstrap",
+                "samples": 2000,
+                "seed": 20260921,
+                "status": "measured",
+                "upper": -0.005434768542210911
+              },
+              "ndcg_eligible_queries": 648,
+              "ndcg_status": "measured",
+              "overlap": 0.7970679012345679,
+              "reference_ndcg": 0.40347442843300146
+            }
+          },
+          "score_bias": -0.00013206235204521536,
+          "score_rmse": 0.009864885814060705
+        },
+        "status": "measured"
+      },
+      "id": "quant2_centred",
+      "method": {
+        "bits": 2,
+        "id": "quant2_centred",
+        "name": "semq_quant_centred",
+        "row_norms": true
+      },
+      "method_scoring": {
+        "status": "not_supported"
+      },
+      "quality": {
+        "coordinate_mse": 0.0001363599897624209,
+        "normalized_squared_error": 0.05236223880219992,
+        "retrieval": {
+          "10": {
+            "ndcg": 0.37965281858543654,
+            "ndcg_delta": -0.023821609847564942,
+            "ndcg_delta_interval": {
+              "confidence": 0.95,
+              "eligible_queries": 648,
+              "lower": -0.0337893373430265,
+              "mean_delta": -0.023821609847564942,
+              "method": "paired_query_percentile_bootstrap",
+              "samples": 2000,
+              "seed": 20260921,
+              "status": "measured",
+              "upper": -0.013680518119243805
+            },
+            "ndcg_eligible_queries": 648,
+            "ndcg_status": "measured",
+            "overlap": 0.7109567901234568,
+            "reference_ndcg": 0.40347442843300146
+          }
+        },
+        "score_bias": -0.0007538459342656054,
+        "score_rmse": 0.01351498938976881,
+        "status": "measured"
+      },
+      "resolved_parameters": {
+        "bins": 2,
+        "dim": 384,
+        "max_magnitude": 0.10206207633018494
+      },
+      "role": "retrieval",
+      "storage": {
+        "bytes_per_embedding": 98.02685728165446,
+        "code_and_model_bytes": 5650072,
+        "code_bits_per_dimension": 2.0416666666666665,
+        "code_bytes": 5648524,
+        "effective_bits_per_dimension": 2.042226193367801,
+        "model_bits_per_dimension": 0.0005595267011346681,
+        "model_bytes": 1548,
+        "ratio_vs_fp32_payload": 15.669175189271924,
+        "scope": "array_payload_and_model; excludes file envelope, index and runtime memory"
+      }
+    },
+    {
+      "artifact": {
+        "file": "quant4.npz",
+        "file_bytes": 11067508,
+        "sha256": "19dc42e770898e782121f47d93ab67b3d7b5f13aa7d13c01407a66502ffef042"
+      },
+      "direction_scoring": {
+        "profile": "unit_query_unit_reconstruction_cosine_f64",
+        "quality": {
+          "direction_coordinate_mse": 0.0005277182424345511,
+          "retrieval": {
+            "10": {
+              "ndcg": 0.3978665265915217,
+              "ndcg_delta": -0.005607901841479811,
+              "ndcg_delta_interval": {
+                "confidence": 0.95,
+                "eligible_queries": 648,
+                "lower": -0.010521112587110928,
+                "mean_delta": -0.005607901841479811,
+                "method": "paired_query_percentile_bootstrap",
+                "samples": 2000,
+                "seed": 20260921,
+                "status": "measured",
+                "upper": -0.0007218275204138229
+              },
+              "ndcg_eligible_queries": 648,
+              "ndcg_status": "measured",
+              "overlap": 0.8760802469135803,
+              "reference_ndcg": 0.40347442843300146
+            }
+          },
+          "score_bias": -0.1406892597503799,
+          "score_rmse": 0.14218339891977624
+        },
+        "status": "measured"
+      },
+      "id": "quant4",
+      "method": {
+        "bits": 4,
+        "id": "quant4",
+        "name": "semq_quant"
+      },
+      "method_scoring": {
+        "status": "not_supported"
+      },
+      "quality": {
+        "coordinate_mse": 0.0005294655573210846,
+        "normalized_squared_error": 0.2033147846247997,
+        "retrieval": {
+          "10": {
+            "ndcg": 0.3716532048107097,
+            "ndcg_delta": -0.031821223622291755,
+            "ndcg_delta_interval": {
+              "confidence": 0.95,
+              "eligible_queries": 648,
+              "lower": -0.04257932326919321,
+              "mean_delta": -0.031821223622291755,
+              "method": "paired_query_percentile_bootstrap",
+              "samples": 2000,
+              "seed": 20260921,
+              "status": "measured",
+              "upper": -0.021536334702330684
+            },
+            "ndcg_eligible_queries": 648,
+            "ndcg_status": "measured",
+            "overlap": 0.6709876543209876,
+            "reference_ndcg": 0.40347442843300146
+          }
+        },
+        "score_bias": -0.2198172442785298,
+        "score_rmse": 0.22108822763316113,
+        "status": "measured"
+      },
+      "resolved_parameters": {
+        "bins": 8,
+        "dim": 384,
+        "max_magnitude": 0.10206207633018494
+      },
+      "role": "retrieval",
+      "storage": {
+        "bytes_per_embedding": 192.00020819598183,
+        "code_and_model_bytes": 11066508,
+        "code_bits_per_dimension": 4.0,
+        "code_bytes": 11066496,
+        "effective_bits_per_dimension": 4.0000043374162875,
+        "model_bits_per_dimension": 4.3374162878656445e-06,
+        "model_bytes": 12,
+        "ratio_vs_fp32_payload": 7.999991325176831,
+        "scope": "array_payload_and_model; excludes file envelope, index and runtime memory"
+      }
+    },
+    {
+      "artifact": {
+        "file": "quant4_centred_shared.npz",
+        "file_bytes": 11069530,
+        "sha256": "ae41914469e229c063fe4218550a8b176f850169f98a6b08165b7d1045b809c3"
+      },
+      "direction_scoring": {
+        "profile": "unit_query_unit_reconstruction_cosine_f64",
+        "quality": {
+          "direction_coordinate_mse": 3.287617643335711e-05,
+          "retrieval": {
+            "10": {
+              "ndcg": 0.39485938596791226,
+              "ndcg_delta": -0.00861504246508918,
+              "ndcg_delta_interval": {
+                "confidence": 0.95,
+                "eligible_queries": 648,
+                "lower": -0.014257148028297726,
+                "mean_delta": -0.00861504246508918,
+                "method": "paired_query_percentile_bootstrap",
+                "samples": 2000,
+                "seed": 20260921,
+                "status": "measured",
+                "upper": -0.002492783958863601
+              },
+              "ndcg_eligible_queries": 648,
+              "ndcg_status": "measured",
+              "overlap": 0.84891975308642,
+              "reference_ndcg": 0.40347442843300146
+            }
+          },
+          "score_bias": 0.002282000849683728,
+          "score_rmse": 0.025769679284034633
+        },
+        "status": "measured"
+      },
+      "id": "quant4_centred_shared",
+      "method": {
+        "bits": 4,
+        "id": "quant4_centred_shared",
+        "name": "semq_quant_centred"
+      },
+      "method_scoring": {
+        "status": "not_supported"
+      },
+      "quality": {
+        "coordinate_mse": 3.682950035786229e-05,
+        "normalized_squared_error": 0.014142528875691921,
+        "retrieval": {
+          "10": {
+            "ndcg": 0.36239219986638144,
+            "ndcg_delta": -0.041082228566619944,
+            "ndcg_delta_interval": {
+              "confidence": 0.95,
+              "eligible_queries": 648,
+              "lower": -0.05216937611425473,
+              "mean_delta": -0.041082228566619944,
+              "method": "paired_query_percentile_bootstrap",
+              "samples": 2000,
+              "seed": 20260921,
+              "status": "measured",
+              "upper": -0.029969561302913793
+            },
+            "ndcg_eligible_queries": 648,
+            "ndcg_status": "measured",
+            "overlap": 0.6456790123456789,
+            "reference_ndcg": 0.40347442843300146
+          }
+        },
+        "score_bias": 0.0030326796573551507,
+        "score_rmse": 0.010943797285013619,
+        "status": "measured"
+      },
+      "resolved_parameters": {
+        "bins": 8,
+        "dim": 384,
+        "max_magnitude": 0.10206207633018494,
+        "scale": 0.6334217190742493
+      },
+      "role": "retrieval",
+      "storage": {
+        "bytes_per_embedding": 192.02692668031506,
+        "code_and_model_bytes": 11068048,
+        "code_bits_per_dimension": 4.0,
+        "code_bytes": 11066496,
+        "effective_bits_per_dimension": 4.000560972506564,
+        "model_bits_per_dimension": 0.0005609725065639567,
+        "model_bytes": 1552,
+        "ratio_vs_fp32_payload": 7.998878212309886,
+        "scope": "array_payload_and_model; excludes file envelope, index and runtime memory"
+      }
+    },
+    {
+      "artifact": {
+        "file": "quant4_centred.npz",
+        "file_bytes": 11184560,
+        "sha256": "946750189e312aa640dbbe00e423e3d57d8704c76e0a0f82f75a765ce36e1f5f"
+      },
+      "direction_scoring": {
+        "profile": "unit_query_unit_reconstruction_cosine_f64",
+        "quality": {
+          "direction_coordinate_mse": 2.4783029996389832e-05,
+          "retrieval": {
+            "10": {
+              "ndcg": 0.39859569564774977,
+              "ndcg_delta": -0.00487873278525162,
+              "ndcg_delta_interval": {
+                "confidence": 0.95,
+                "eligible_queries": 648,
+                "lower": -0.009273976768565484,
+                "mean_delta": -0.00487873278525162,
+                "method": "paired_query_percentile_bootstrap",
+                "samples": 2000,
+                "seed": 20260921,
+                "status": "measured",
+                "upper": -0.0003591967126084757
+              },
+              "ndcg_eligible_queries": 648,
+              "ndcg_status": "measured",
+              "overlap": 0.9094135802469137,
+              "reference_ndcg": 0.40347442843300146
+            }
+          },
+          "score_bias": -0.00019918057841587268,
+          "score_rmse": 0.0043879821783481855
+        },
+        "status": "measured"
+      },
+      "id": "quant4_centred",
+      "method": {
+        "bits": 4,
+        "id": "quant4_centred",
+        "name": "semq_quant_centred",
+        "row_norms": true
+      },
+      "method_scoring": {
+        "status": "not_supported"
+      },
+      "quality": {
+        "coordinate_mse": 2.4942982448659345e-05,
+        "normalized_squared_error": 0.00957810576028452,
+        "retrieval": {
+          "10": {
+            "ndcg": 0.4003539367636674,
+            "ndcg_delta": -0.0031204916693340686,
+            "ndcg_delta_interval": {
+              "confidence": 0.95,
+              "eligible_queries": 648,
+              "lower": -0.009083333232780502,
+              "mean_delta": -0.0031204916693340686,
+              "method": "paired_query_percentile_bootstrap",
+              "samples": 2000,
+              "seed": 20260921,
+              "status": "measured",
+              "upper": 0.0029769946185038707
+            },
+            "ndcg_eligible_queries": 648,
+            "ndcg_status": "measured",
+            "overlap": 0.8564814814814815,
+            "reference_ndcg": 0.40347442843300146
+          }
+        },
+        "score_bias": -0.0007104966683357296,
+        "score_rmse": 0.007206585379257619,
+        "status": "measured"
+      },
+      "resolved_parameters": {
+        "bins": 8,
+        "dim": 384,
+        "max_magnitude": 0.10206207633018494
+      },
+      "role": "retrieval",
+      "storage": {
+        "bytes_per_embedding": 194.02685728165446,
+        "code_and_model_bytes": 11183320,
+        "code_bits_per_dimension": 4.041666666666667,
+        "code_bytes": 11181772,
+        "effective_bits_per_dimension": 4.042226193367801,
+        "model_bits_per_dimension": 0.0005595267011346681,
+        "model_bytes": 1548,
+        "ratio_vs_fp32_payload": 7.91642982584778,
+        "scope": "array_payload_and_model; excludes file envelope, index and runtime memory"
+      }
+    }
+  ],
+  "performance": {
+    "reason": "codec quality workload",
+    "status": "not_measured"
+  },
+  "portability": {
+    "reason": "single runtime",
+    "status": "not_measured"
+  },
+  "provenance": {
+    "architecture": "arm64",
+    "benchmark_source_sha256": {
+      "benchmarks/__init__.py": "95d4395d7f624ea919b1f70d431ce2b70ae6019277df0c6afc9e170c9081c656",
+      "benchmarks/codecs.py": "59a4d27cdfaf578fe1decdf2cb87f584b9e8b88cff10bb50c6ad48f7fddf85a3",
+      "benchmarks/compare.py": "f5df114cf9e2c1d9dd7724dea17c2ac8b227f34d7477e3f4a3df5f435feeb27e",
+      "benchmarks/costs.py": "d0d8f2c5bf0a5c0416da5fd7fc764c8ea067235aab2a8c07273caa0cb7ff1d23",
+      "benchmarks/faiss_codecs.py": "01e20b06db4c77b8f5bb1d70038c6e0ab29c7b23ae04a592698bbf3a187e8f2a",
+      "benchmarks/floor_power.py": "4f4c6ec391b9fa90ee4ba4d1f4ce12839101e55227936bbc2a1893b40c596542",
+      "benchmarks/formats.py": "2a69da59ec75e7ced4725d4b5dfc12d10dd55a1d2b2153a72e3b51834b0d7d07",
+      "benchmarks/granularity.py": "40d38c2d8e08e3e4f32628f92085a0c360168006c8c697eeb200cc36cf8a672f",
+      "benchmarks/inputs.py": "237cb3140be4d05bc3ad070eec7590f58ee43df2afe4d055d382f9a2d331a5ea",
+      "benchmarks/metrics.py": "e19eef9333d291771404b1ae4390bf0291ad026dcb7d93b93dd782d3f1e5e928",
+      "benchmarks/page.py": "3b7542082264bf0583ebc09987b5eeae08e2621077a2a681d7f6f88e1befad4d",
+      "benchmarks/prepare_beir.py": "086d57e8629de6bc51e57e1424d949e66e59800ab1d945d99648fcf27497b713",
+      "benchmarks/publish.py": "8c0837910a761b9eda6474ea527c8980d73795b298204601ef9f28fb607354ba",
+      "benchmarks/quality.py": "f656ac6721e2a2a490cf7a64b7f3b218be486055f828a63b4095697240ff51f4",
+      "benchmarks/rebuild.py": "89dffc4905a041633aa38989977c0d8e734465f7117fa7c7c89e6efae652540f",
+      "benchmarks/relevance.py": "6a8fb497dc5b85eb33c573d22011fe64cb71132fc3e5ffbab01dff1fc7d1b785",
+      "benchmarks/render.py": "0f15b4f385b2c643021403deddf7e753aa85e7710792cbd6b63a3a3eb84429ee",
+      "benchmarks/reproducibility.py": "f75740464edbd39f184ab37a540880e223dfd13fe0dd816cebf7bdf75b8afb13",
+      "benchmarks/run.py": "70f956e399b5e5a7df7f8ce9e0f78c926428660b83d435c531e672bb971c40f9",
+      "benchmarks/scale.py": "79a2e45853c722817cab343fd66ec4d447af4a5516a3f13251ef2865fd22a2dd",
+      "benchmarks/size.py": "cb06c3542d0c723d8f6a986ed053cfb35ede6a0a072ebad02f26d682f4e0ba4e",
+      "benchmarks/speed.py": "ad1b0a825ee479425926267f97122f98e0b1a48022112e5156340b1de469a0d7",
+      "benchmarks/verify_ndcg.py": "306ec448b7190b631d79b7ea357f7268d4bd4173fcbd85a38b4bafb1700998e1"
+    },
+    "config_sha256": "199f2242bf90646b8b185dfd606ac55c5a9f51bdaf8072477f5c5839ef06762a",
+    "git_commit": "27d60c6e3f36f5f1487717466359b09ad8987d29",
+    "packages": {
+      "numpy": "2.5.5"
+    },
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "python": "3.12.16",
+    "quality_environment": {
+      "platform": "macOS-26.6-arm64-arm-64bit"
+    },
+    "semq": {
+      "binding_source_sha256": {
+        "__init__.py": "ba8e525f64285ca117349eb2fa67405ddb92e953a6f7a7fded640de05f254ccf",
+        "__main__.py": "1a07396595dfebb78ef583ca3077ba99732a43019fb65db7be7b5f55d52e0e05",
+        "_convert.py": "a4a2742124b5584cf31ce0c1a8aab19121520c05982922e0125a3653c41d4841",
+        "_ffi.py": "35fd74afc8dc4b0c1d23e5ec5bd8ff0f606b024ff8fbc2fbff3fdfb34deb824d",
+        "_io.py": "13e62e723c01b98076de1b19bfd428b6e25eacbd6ff70da265b760de6825c2ca",
+        "_types.py": "3203bf05e7cc622987764c2c216b27bb36080a8b369e4f3806af4048a6528175",
+        "build.py": "28fae36bc5252ef1cafc559af827388b539c941d7da0b85e68bb598f1d955b92",
+        "cli.py": "f64614c5ea528e4fca0773a4e182a9126a18940c0a516b293555eaaff9e19713",
+        "codec.py": "070d00168e3ce5945f03d19e796664da90d0ceafab657e14187db9547700b26b",
+        "config.py": "2e13a918dbf3047ad129ac8cba655d570c116e3d5c41f5d074faa74b2e4b8460",
+        "diff.py": "bf5dafd4f7684301dcd80f17ec8206a750b863ba45fa1d3dc5918d776fe80f87",
+        "encoding.py": "9a1686bcf2cb752273f774632d9a576afef3987ae695ae14a79890e982832d92",
+        "errors.py": "cb2f0e91a2f5cad19bc44eb5c75b9fb3bb9feb57a24b85d9d064f6033d4901bf",
+        "floor.py": "d381ab082384e9d25d713e26c7bb2c719c8b5ee5fa0eaac30fbba932ae3b1b1a"
+      },
+      "native_sha256": "4ca0c3d414a8ff8f426e5636f8f3c112b2d0caea7545ca978e2d60c5b19f9ac2"
+    },
+    "utc": "2026-11-30T17:06:04.303337+00:00",
+    "working_tree_dirty": false
+  },
+  "publication": {
+    "config": {
+      "direction_scoring": true,
+      "k": [
+        10
+      ],
+      "method_scoring": true,
+      "methods": [
+        {
+          "id": "fp32",
+          "name": "fp32"
+        },
+        {
+          "bits": 2,
+          "id": "quant2",
+          "name": "semq_quant"
+        },
+        {
+          "bits": 2,
+          "id": "quant2_centred_shared",
+          "name": "semq_quant_centred"
+        },
+        {
+          "bits": 2,
+          "id": "quant2_centred",
+          "name": "semq_quant_centred",
+          "row_norms": true
+        },
+        {
+          "bits": 4,
+          "id": "quant4",
+          "name": "semq_quant"
+        },
+        {
+          "bits": 4,
+          "id": "quant4_centred_shared",
+          "name": "semq_quant_centred"
+        },
+        {
+          "bits": 4,
+          "id": "quant4_centred",
+          "name": "semq_quant_centred",
+          "row_norms": true
+        }
+      ],
+      "query_batch_size": 8,
+      "schema_version": 1,
+      "seed": 20260921,
+      "suite": "codec_quality",
+      "uncertainty": {
+        "bootstrap_samples": 2000,
+        "confidence": 0.95,
+        "seed": 20260921
+      }
+    },
+    "omitted": "per-query arrays, machine-local paths and installed SEMQ distribution metadata; encoded artifacts are not distributed",
+    "paired_comparisons": {
+      "quant4 vs fp32": {
+        "10": {
+          "confidence": 0.95,
+          "eligible_queries": 648,
+          "lower": -0.010521112587110928,
+          "mean_delta": -0.005607901841479811,
+          "method": "paired_query_percentile_bootstrap",
+          "samples": 2000,
+          "seed": 20260921,
+          "status": "measured",
+          "upper": -0.0007218275204138229
+        }
+      }
+    },
+    "schema_version": 1,
+    "source_report_sha256": "b486cd5d5cd325e82744fd7ae70d89c1d843f8214a675a0d4085f0dae20cea3e",
+    "verification": {
+      "evaluator": "pytrec-eval-terrier",
+      "profiles": {
+        "direction_scoring": {
+          "max_absolute_error": 2.220446049250313e-16,
+          "queries": 648
+        },
+        "quality": {
+          "max_absolute_error": 2.220446049250313e-16,
+          "queries": 648
+        }
+      },
+      "report_sha256": "b486cd5d5cd325e82744fd7ae70d89c1d843f8214a675a0d4085f0dae20cea3e",
+      "scope": "FP32 per-query raw and direction nDCG; shared metric checked on identical rankings",
+      "status": "verified",
+      "tolerance": 1e-12,
+      "verification_source_sha256": "306ec448b7190b631d79b7ea357f7268d4bd4173fcbd85a38b4bafb1700998e1",
+      "version": "0.5.10"
+    }
+  },
+  "schema_version": 2,
+  "scoring_profile": "original_query_ip_f64_no_renormalization",
+  "status": "complete",
+  "suite": "codec_quality"
+}
