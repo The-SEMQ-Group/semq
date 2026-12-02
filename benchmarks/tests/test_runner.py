@@ -179,11 +179,27 @@ def test_centred_only_run_records_semq_provenance(tmp_path, monkeypatch):
     monkeypatch.delenv("SEMQ_LIBRARY_PATH", raising=False)
     with pytest.raises(ValueError, match="SEMQ_LIBRARY_PATH"):
         provenance(c)
-    library = tmp_path / "libsemq"
-    library.write_bytes(b"native")
-    monkeypatch.setenv("SEMQ_LIBRARY_PATH", str(library))
-    recorded = provenance(c)["semq"]
-    assert recorded["native_sha256"] == hashlib.sha256(b"native").hexdigest()
-    assert recorded["binding_source_sha256"]
+    from semq import _ffi
+
+    _ffi.lib()
+    in_use = _ffi.library_path()
+    assert in_use is not None
+    # A file the binding did not load is not provenance, even a byte-identical copy.
+    for content in (b"not a library", in_use.read_bytes()):
+        other = tmp_path / "libsemq"
+        other.write_bytes(content)
+        monkeypatch.setenv("SEMQ_LIBRARY_PATH", str(other))
+        with pytest.raises(ValueError, match="the binding loaded"):
+            provenance(c)
+    link = tmp_path / "link"
+    link.symlink_to(in_use)
+    for named in (in_use, link):
+        monkeypatch.setenv("SEMQ_LIBRARY_PATH", str(named))
+        recorded = provenance(c)["semq"]
+        assert recorded["native_library"] == str(in_use)
+        assert (
+            recorded["native_sha256"] == hashlib.sha256(in_use.read_bytes()).hexdigest()
+        )
+        assert recorded["binding_source_sha256"]
     c["methods"] = [{"id": "fp32", "name": "fp32"}]
     assert "semq" not in provenance(c)

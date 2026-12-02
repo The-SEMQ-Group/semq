@@ -92,11 +92,22 @@ def provenance(config: dict) -> dict:
             raise ValueError(
                 "Set SEMQ_LIBRARY_PATH to the built native library for provenance"
             )
+        # The variable names a candidate; the binding falls back to others if
+        # it does not load, or keeps a library loaded before it was set.
+        from semq import _ffi
+
+        _ffi.lib()
+        in_use = _ffi.library_path()
+        if in_use is None or native.resolve() != in_use.resolve():
+            raise ValueError(
+                f"SEMQ_LIBRARY_PATH names {native.resolve()} but the binding "
+                f"loaded {in_use}; provenance must hash the library in use"
+            )
         result["semq"] = {
             "module": str(module),
             "binding_source_sha256": loaded,
-            "native_library": str(native.resolve()),
-            "native_sha256": digest(native),
+            "native_library": str(in_use),
+            "native_sha256": digest(in_use),
         }
     return result
 
