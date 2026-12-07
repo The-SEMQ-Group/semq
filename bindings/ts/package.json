@@ -48,13 +48,13 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
     "@eslint/js": "10.0.1",
-    "@microsoft/api-extractor": "7.60.1",
+    "@microsoft/api-extractor": "7.60.2",
     "@types/node": "^22.20.4",
-    "eslint": "10.14.0",
+    "eslint": "10.16.0",
     "publint": "0.3.25",
     "typedoc": "0.28.20",
     "typescript": "^5.5.0",
-    "typescript-eslint": "8.72.1",
+    "typescript-eslint": "8.74.0",
     "vitest": "^5.0.2"
   }
 }
