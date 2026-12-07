@@ -2,6 +2,6 @@
 sentence-transformers==6.3.0
 huggingface-hub==1.33.0
 pyarrow==26.0.1
-transformers==5.23.0
+transformers==5.24.1
 torch==2.15.0
 numpy==2.5.5
