@@ -53,6 +53,14 @@ also requires the same ids and manifest. Shared
 [conformance vectors](https://github.com/The-SEMQ-Group/semq/blob/main/tests/conformance/README.md)
 check bytes and gate verdicts across bindings and platforms in CI.
 
+### Experimental POLAR operator
+
+[POLAR](https://github.com/The-SEMQ-Group/semq/blob/main/experimental/polar/README.md)
+is available in the source checkout. It jointly
+quantizes angle and local radius at four bits per dimension and scores
+compressed rows directly. The experiment includes a standalone C library
+and a separate Python package. The SDK and its `.semq` format stay unchanged.
+
 ## Where it fits
 
 ```text

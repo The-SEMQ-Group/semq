@@ -1,0 +1,22 @@
+# Copyright (c) 2026 The SEMQ Group Inc.
+# Licensed under the PolyForm Noncommercial License 1.0.0. See LICENSE.md for terms.
+
+[build-system]
+requires = ["scikit-build-core>=0.11"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "semq-polar"
+version = "0.1.0a1"
+description = "Experimental POL1 codec and compressed embedding search for SEMQ"
+authors = [{name = "The SEMQ Group Inc."}]
+license = "PolyForm-Noncommercial-1.0.0"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24"]
+classifiers = ["Private :: Do Not Upload"]
+
+[tool.scikit-build]
+wheel.packages = ["python/semq_polar"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

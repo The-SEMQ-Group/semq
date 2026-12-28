@@ -9,6 +9,12 @@ surface.
 
 ## [Unreleased]
 
+### Added
+
+- **[Experimental POLAR codec](experimental/polar/README.md).** The source checkout includes a separate
+  C library and Python package for four-bit angular and radial coding,
+  reconstruction and batch scoring. POL1 blocks are independent of SDK states.
+
 ## [1.1.0] - 2026-10-12
 
 ### Added

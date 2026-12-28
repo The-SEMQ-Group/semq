@@ -362,6 +362,13 @@ if(SEMQ_BUILD_TESTS)
     target_include_directories(test_dispatch_backends PRIVATE include src)
     add_test(NAME unit.test_dispatch_backends COMMAND test_dispatch_backends)
 
+    # The POL1 research profile is compiled separately from the SDK ABI.
+    add_subdirectory(experimental/polar)
+    add_executable(test_polar experimental/polar/test_polar.c)
+    target_include_directories(test_polar PRIVATE src src/core)
+    target_link_libraries(test_polar PRIVATE semq_polar semq_static)
+    add_test(NAME experimental.polar COMMAND test_polar)
+
 endif()
 
 # ---------------------------------------------------------------------------

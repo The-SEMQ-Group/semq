@@ -163,7 +163,8 @@ markers = [
 ]
 # By default do NOT collect scale tests (they take 5+ min each).
 # Run them explicitly with `pytest tests/scale -m slow`.
-addopts = "--ignore=tests/scale"
+# The POL1 experiments require a separately installed Python extension.
+addopts = "--ignore=tests/scale --ignore=experimental/polar/tests"
 
 
 [tool.scikit-build]

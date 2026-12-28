@@ -280,6 +280,14 @@ jobs:
                  --ignore=tests/integration/cross_platform \
                  -q
 
+      - name: Test the separate experimental POLAR package
+        run: |
+          python -m pip install ./experimental/polar
+          python -m pytest -q experimental/polar/tests
+          python experimental/polar/examples/search.py
+          python experimental/polar/examples/search.py --wide
+          python experimental/polar/examples/attribution.py
+
       # Run the Python surface and the conformance vectors against the
       # SANITIZED shared library (built above with ASan + UBSan), not the
       # Release wheel.
