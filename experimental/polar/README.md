@@ -424,6 +424,9 @@ python -m pytest -q experimental/polar/tests
 On x86-64 with GCC or Clang, the suite also builds `test_polar_avx2`, the
 same test linked against `polar.c` compiled with `-mavx2 -mfma`. CTest lists
 it as `experimental.polar_avx2` when the build machine supports both features.
+The Python tests also compare the installed kernel, byte for byte, with an
+[independent encoder](tests/test_reference.py) that follows this document and
+sorts every refinement candidate.
 
 The constants occupy 2,128 bytes per implementation. Their SHA-256 is
 `8caf06b8ba29abb59605e4297e5059a194c34af506b279d51b1433290d86367b`.
