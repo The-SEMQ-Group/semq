@@ -108,6 +108,57 @@ zero shows only that the linear signal is gone. Matching the training means
 still allows other differences, including correlations.
 This projection provides no guarantee of information removal or privacy.
 
+### Compare retrieval with float32 and QUANT
+
+The opt-in [benchmark](examples/benchmark.py) runs the SDK's frozen SciFact
+and FiQA inputs through float32, four-bit QUANT (`Codec.quant(d, 8)`) and
+POL1. It needs the SDK installed from this checkout and about 374 MiB of
+inputs, which it verifies against their recorded hashes.
+
+```sh
+python -m pip install . ./experimental/polar
+for name in scifact-e5 scifact-bge fiqa-e5 fiqa-bge; do
+  python -m benchmarks.inputs "$name" --output "benchmarks/data/$name"
+done
+OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
+  python experimental/polar/examples/benchmark.py
+```
+
+Queries and documents are both compressed. POL1 uses the packed scorer.
+QUANT uses cosine over its decoded rows and the reference uses cosine over
+the original rows, both in float64. Equal scores keep input order. nDCG@10
+uses the relevance judgments in each input. Overlap is the share of the
+float32 top ten that a codec also returns. A 384-dimensional row takes 192
+bytes in either codec and 1,536 in float32. Queries are scored 32 at a time.
+
+| Input | float32 nDCG@10 | QUANT nDCG@10 | POL1 nDCG@10 | POL1 `wide` nDCG@10 | QUANT overlap | POL1 overlap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| SciFact E5 | 0.6875 | 0.6755 | 0.6782 | 0.6790 | 81.47% | 84.27% |
+| SciFact BGE | 0.7127 | 0.7122 | 0.7086 | 0.7105 | 87.50% | 90.43% |
+| FiQA E5 | 0.3747 | 0.3695 | 0.3594 | 0.3727 | 77.53% | 81.56% |
+| FiQA BGE | 0.4035 | 0.3958 | 0.4025 | 0.3967 | 85.42% | 88.47% |
+
+At the same size, POL1 keeps 2.80 to 4.03 percentage points more of the
+float32 top ten than QUANT. Judged relevance is mixed: each codec has the
+higher nDCG@10 on two inputs. The `wide` preprocessing helps on FiQA E5 and
+hurts on FiQA BGE, so measure it on your own embeddings. These are single
+descriptive runs with no significance test. The script also prints the
+`wide` rows for QUANT and the overlap for every row.
+
+The script then times score generation alone. For the 57,638 FiQA E5
+documents on one Apple M5 Max core with NumPy 2.6:
+
+| Queries | float32 matrix product | POL1 packed scoring |
+| ---: | ---: | ---: |
+| 1 | 0.59 ms | 13.26 ms |
+| 8 | 1.78 ms | 21.79 ms |
+| 32 | 2.00 ms | 45.45 ms |
+
+Each time is the median of nine runs after two warm-ups, with prepared
+inputs and without encoding, ranking or I/O. The two sides use different
+arithmetic and output precision. POL1 stores one eighth of the bytes, and
+dense float32 scoring was faster on this host.
+
 ## Build the C library
 
 The standalone target needs only this checkout, CMake and a C11 compiler.
