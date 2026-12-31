@@ -415,7 +415,7 @@ The [native test](test_polar.c) runs with the SDK's CTest suite. From the checko
 
 ```sh
 cmake -S . -B build -DSEMQ_BUILD_TESTS=ON
-cmake --build build --target test_polar --config Debug
+cmake --build build --config Debug
 ctest --test-dir build -C Debug -R experimental.polar --output-on-failure
 python -m pip install pytest
 python -m pytest -q experimental/polar/tests
