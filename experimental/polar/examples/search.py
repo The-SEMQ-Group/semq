@@ -30,24 +30,36 @@ def wide(x):
     return (z / np.sqrt(width)).astype(np.float32)
 
 
-def compare(x, use_wide):
+def prepare(x, use_wide):
+    """Return unit float32 rows for the baseline, then POL1 queries and documents.
+
+    Direct encoding passes the caller's rows to PolarCodes.encode, which keeps
+    float32 rows that are already unit. Normalizing them again here would move
+    some values by one float32 step and could change their codes.
+    """
     if x.ndim != 2 or x.dtype.kind not in "fiu" or len(x) < 3:
         raise ValueError("expected at least three rows of real embeddings")
     d = x.shape[1]
     if d < 16 or d > 65536 or d % 16:
         raise ValueError("expected a POL1 dimension")
-    x = x.astype(np.float64)
-    scale = np.max(np.abs(x), axis=1, keepdims=True)
+    scaled = x.astype(np.float64)
+    scale = np.max(np.abs(scaled), axis=1, keepdims=True)
     if not np.all(np.isfinite(scale) & (scale > 0)):
         raise ValueError("expected finite, nonzero rows")
-    x /= scale
-    unit = (x / np.linalg.norm(x, axis=1, keepdims=True)).astype(np.float32)
+    scaled /= scale
+    unit = (scaled / np.linalg.norm(scaled, axis=1, keepdims=True)).astype(np.float32)
     n = min(8, max(1, len(x) // 5))
-    baseline = unit[:n] @ unit[n:].T
-    rows = wide(unit) if use_wide else unit
+    rows = wide(unit) if use_wide else x
     space = "example@1/wide" if use_wide else "example@1/direct"
     queries = PolarCodes.encode(rows[:n], space=space)
     docs = PolarCodes.encode(rows[n:], space=space)
+    return unit, queries, docs
+
+
+def compare(x, use_wide):
+    unit, queries, docs = prepare(x, use_wide)
+    n, d, space = len(queries), queries.dimension, queries.space
+    baseline = unit[:n] @ unit[n:].T
     packed = queries.score(docs)
     k = min(10, max(1, len(docs) // 2))
     original = np.argsort(-baseline, axis=1, kind="stable")[:, :k]
