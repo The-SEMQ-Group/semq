@@ -94,14 +94,18 @@ five rating levels. It combines four contrasts against the middle rating
 with a linear estimate of high versus low ratings. For an orthonormal basis
 `U`, the residual of a row `x` is `x - (x @ U) @ U.T`. The example applies
 this projection to a separate test set and checks whether a second
-attribute remains readable. It operates on normalized POL1 centers, leaving
+attribute remains readable. It also fits a least-squares rating reader on
+the training rows before and after the projection and prints each reader's
+R² on the held-out ratings. It operates on normalized POL1 centers, leaving
 the stored blocks unchanged.
 
 The synthetic example demonstrates the calculation. On real data, split by
 source before fitting, use the same encoder space throughout and compare
 with an unprojected linear reader. Test a second reader on the residuals
-to check whether the removed property remains predictable. Matching the
-training means still allows other differences, including correlations.
+to check whether the removed property remains predictable. Equal training
+means leave a least-squares reader nothing to fit, so its held-out R² near
+zero shows only that the linear signal is gone. Matching the training means
+still allows other differences, including correlations.
 This projection provides no guarantee of information removal or privacy.
 
 ## Build the C library

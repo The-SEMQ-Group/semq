@@ -53,6 +53,19 @@ def residual(codes, basis):
     return x - (x @ basis) @ basis.T
 
 
+def held_out_r2(train, ratings, test, held_out):
+    """Fit a fresh least-squares rating reader and score it on held-out rows.
+
+    One means the reader recovers the held-out ratings. Zero means it does no
+    better than the mean training rating.
+    """
+    center, mean = train.mean(axis=0), ratings.mean()
+    weights, *_ = np.linalg.lstsq(train - center, ratings - mean, rcond=None)
+    error = held_out - mean - (test - center) @ weights
+    spread = held_out - mean
+    return 1 - (error @ error) / (spread @ spread)
+
+
 def demo():
     # Synthetic input with a known independent attribute and no downloaded data.
     rng = np.random.default_rng(73)
@@ -67,14 +80,19 @@ def demo():
         return PolarCodes.encode(x, space=space), labels, attribute
 
     train, ratings, signs = draw(30)
-    test, _, expected = draw(10)
+    test, held_out, expected = draw(10)
     basis = rating_basis(train, ratings)
     z = residual(train, basis)
+    z_test = residual(test, basis)
     means = np.stack([z[ratings == k].mean(axis=0) for k in range(1, 6)])
     np.testing.assert_allclose(means - means[2], 0.0, atol=1e-10)
+    # Each reader is fitted on training rows only and scored on the test rows.
+    before = held_out_r2(centers(train), ratings, centers(test), held_out)
+    after = held_out_r2(z, ratings, z_test, held_out)
     direction = z[signs == 1].mean(axis=0) - z[signs == -1].mean(axis=0)
-    predictions = np.sign(residual(test, basis) @ direction)
+    predictions = np.sign(z_test @ direction)
     print(f"Removed directions   {basis.shape[1]}")
+    print(f"Held-out rating R^2, linear reader   before {before:z.2f}   after {after:z.2f}")
     print(f"Synthetic attribute accuracy   {(predictions == expected).mean():.1%}")
 
 
