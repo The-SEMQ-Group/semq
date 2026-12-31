@@ -369,6 +369,33 @@ if(SEMQ_BUILD_TESTS)
     target_link_libraries(test_polar PRIVATE semq_polar semq_static)
     add_test(NAME experimental.polar COMMAND test_polar)
 
+    # polar.c picks its kernel when it is compiled, and semq_polar passes no
+    # -mavx2 -mfma, so on x86-64 the test above runs the scalar reference
+    # only. Build the same source for AVX2 and FMA and run the same known
+    # answers against it. The test is registered only when the build machine
+    # has both features; test.yml requires it on linux-x86_64. MSVC is left
+    # out because it never defines __FMA__, which polar.c asks for.
+    if(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|AMD64" AND NOT MSVC)
+        add_library(semq_polar_avx2 STATIC experimental/polar/polar.c)
+        target_include_directories(semq_polar_avx2 PUBLIC experimental/polar
+                                                   PRIVATE src/core)
+        target_compile_options(semq_polar_avx2 PRIVATE -mavx2 -mfma
+                                                       -fno-fast-math -ffp-contract=off)
+        target_link_libraries(semq_polar_avx2 PRIVATE m)
+        add_executable(test_polar_avx2 experimental/polar/test_polar.c)
+        target_include_directories(test_polar_avx2 PRIVATE src src/core)
+        target_link_libraries(test_polar_avx2 PRIVATE semq_polar_avx2 semq_static)
+        if(NOT CMAKE_CROSSCOMPILING)
+            include(CheckCSourceRuns)
+            check_c_source_runs("int main(void) {
+                return !(__builtin_cpu_supports(\"avx2\") && __builtin_cpu_supports(\"fma\"));
+            }" SEMQ_HOST_HAS_AVX2_FMA)
+        endif()
+        if(SEMQ_HOST_HAS_AVX2_FMA)
+            add_test(NAME experimental.polar_avx2 COMMAND test_polar_avx2)
+        endif()
+    endif()
+
 endif()
 
 # ---------------------------------------------------------------------------

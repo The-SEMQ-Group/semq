@@ -241,6 +241,16 @@ jobs:
       - name: C unit tests (ctest)
         run: ctest --test-dir build --output-on-failure -C Debug
 
+      # polar.c selects its kernel at compile time, so its AVX2 path runs
+      # only in experimental.polar_avx2, which CMake registers when the
+      # runner has AVX2 and FMA. The step above runs it when it exists; this
+      # one fails if it does not, so the path cannot go untested unnoticed.
+      - name: POLAR conformance ran on the AVX2 kernel (Linux x86_64)
+        if: matrix.platform == 'linux-x86_64'
+        run: |
+          ctest --test-dir build --output-on-failure -C Debug \
+                -R '^experimental\.polar_avx2$' --no-tests=error
+
       # The conformance gate: regenerate every vector from this build, check
       # the non-kernel vectors with the independent Python reference, and
       # compare with the committed vectors. Runs on every architecture of the
